@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_web_push_alert_tree" model="ir.ui.view">
+      <field name="name">web.push.alert.tree</field>
+      <field name="model">web.push.alert</field>
+      <field name="arch" type="xml">
+        <tree string="Web Push Alerts">
+          <field name="create_date"/>
+          <field name="alert_type"/>
+          <field name="user_id"/>
+          <field name="title"/>
+          <field name="state"/>
+          <field name="sent_count"/>
+          <field name="repeat_enabled"/>
+          <field name="next_send_at"/>
+          <field name="acknowledged"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_web_push_alert_form" model="ir.ui.view">
+      <field name="name">web.push.alert.form</field>
+      <field name="model">web.push.alert</field>
+      <field name="arch" type="xml">
+        <form string="Web Push Alert">
+          <header>
+            <button name="action_mark_pending" type="object" string="Set Pending" class="btn-primary"
+                    attrs="{'invisible':[('state','!=','draft')]}"/>
+            <button name="action_mark_done" type="object" string="Mark Done" class="btn-secondary"
+                    attrs="{'invisible':[('state','!=','pending')]}"/>
+            <field name="state" widget="statusbar" statusbar_visible="draft,pending,done,cancel"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="alert_type"/>
+              <field name="user_id"/>
+              <field name="title"/>
+              <field name="body"/>
+              <field name="url"/>
+            </group>
+
+            <group string="Scheduling" attrs="{'invisible':[('alert_type','!=','scheduled')]}">
+              <field name="scheduled_at"/>
+              <field name="h_minus_1_enabled"/>
+              <field name="h_minus_1_at" attrs="{'invisible':[('h_minus_1_enabled','=',False)]}"/>
+            </group>
+
+            <group string="Repeat">
+              <field name="repeat_enabled"/>
+              <field name="repeat_interval_minutes" attrs="{'invisible':[('repeat_enabled','=',False)]}"/>
+              <field name="repeat_max" attrs="{'invisible':[('repeat_enabled','=',False)]}"/>
+            </group>
+
+            <group string="Runtime">
+              <field name="next_send_at" readonly="1"/>
+              <field name="sent_count" readonly="1"/>
+              <field name="acknowledged" readonly="1"/>
+              <field name="acknowledged_at" readonly="1"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_web_push_alert_manual" model="ir.actions.act_window">
+      <field name="name">Manual Calls</field>
+      <field name="res_model">web.push.alert</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('alert_type','=','manual')]</field>
+      <field name="context">{'default_alert_type':'manual'}</field>
+    </record>
+
+    <record id="action_web_push_alert_scheduled" model="ir.actions.act_window">
+      <field name="name">Scheduled Notifications</field>
+      <field name="res_model">web.push.alert</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[('alert_type','=','scheduled')]</field>
+      <field name="context">{'default_alert_type':'scheduled', 'default_repeat_enabled': False}</field>
+    </record>
+
+  </data>
+</odoo>

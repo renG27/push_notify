@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_webpush" model="ir.ui.view">
+        <field name="name">res.config.settings.webpush</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='settings']" position="inside">
+                <div class="app_settings_block" 
+                     data-string="Web Push" 
+                     string="Web Push" 
+                     data-key="web_push_notify">
+                    
+                    <h2>Web Push Notification</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">VAPID Keys</span>
+                                <div class="text-muted">Wajib untuk Web Push. Isi manual atau generate.</div>
+                                <div class="mt8">
+                                    <field name="webpush_vapid_subject" placeholder="mailto:admin@example.com"/>
+                                    <field name="webpush_vapid_public_key" placeholder="VAPID Public Key (URL-safe base64)"/>
+                                    <field name="webpush_vapid_private_key" placeholder="VAPID Private Key"/>
+                                    <button type="object" name="action_generate_vapid" string="Generate VAPID" class="btn-secondary mt8"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Default: Manual Call</span>
+                                <div class="text-muted">Default repeat untuk wizard panggilan manual.</div>
+                                <div class="mt8">
+                                    <field name="webpush_manual_repeat_enabled"/>
+                                    <field name="webpush_manual_repeat_interval"/>
+                                    <field name="webpush_manual_repeat_max"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Default: Scheduled</span>
+                                <div class="text-muted">Default repeat untuk notifikasi terjadwal.</div>
+                                <div class="mt8">
+                                    <field name="webpush_scheduled_repeat_enabled"/>
+                                    <field name="webpush_scheduled_repeat_interval"/>
+                                    <field name="webpush_scheduled_repeat_max"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">H-1 Defaults</span>
+                                <div class="text-muted">Default pembuatan reminder H-1 dengan jam yang sama.</div>
+                                <div class="mt8">
+                                    <field name="webpush_hminus1_enabled"/>
+                                    <field name="webpush_hminus1_same_time"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_web_push_send_wizard_form" model="ir.ui.view">
+      <field name="name">web.push.send.wizard.form</field>
+      <field name="model">web.push.send.wizard</field>
+      <field name="arch" type="xml">
+        <form string="Kirim Panggilan / Web Push" create="false" edit="false">
+          <sheet>
+
+            <group string="Target">
+              <field name="user_ids" widget="many2many_tags" required="1"
+                     options="{'no_create': True, 'no_open': True}"
+                     help="Pilih user yang akan menerima notifikasi panggilan."/>
+            </group>
+
+            <group string="Konten Notifikasi">
+              <field name="title" help="Judul singkat notifikasi (contoh: PANGGILAN ADMIN)."/>
+              <field name="body" help="Isi singkat notifikasi. Jangan terlalu panjang."/>
+              <field name="url" help="URL yang dibuka saat user klik notifikasi."/>
+            </group>
+
+            <group string="Repeat">
+              <field name="repeat_enabled"/>
+              <field name="repeat_interval_minutes" attrs="{'invisible':[('repeat_enabled','=',False)]}"/>
+              <field name="repeat_max" attrs="{'invisible':[('repeat_enabled','=',False)]}"/>
+            </group>
+
+            <group string="Preview" attrs="{'invisible':[('user_ids','=',False)]}">
+              <div class="o_form_label">Notifikasi akan dikirim ke user terpilih.</div>
+            </group>
+
+          </sheet>
+
+          <footer>
+            <button string="Kirim Panggilan" type="object" name="action_send" class="btn-primary"
+                    confirm="Kirim notifikasi panggilan ke user terpilih?"/>
+            <button string="Batal" special="cancel" class="btn-secondary"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_web_push_send_wizard" model="ir.actions.act_window">
+      <field name="name">Send Manual Call</field>
+      <field name="res_model">web.push.send.wizard</field>
+      <field name="view_mode">form</field>
+      <field name="target">new</field>
+    </record>
+
+  </data>
+</odoo>

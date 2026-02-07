@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_web_push_subscription_tree" model="ir.ui.view">
+      <field name="name">web.push.subscription.tree</field>
+      <field name="model">web.push.subscription</field>
+      <field name="arch" type="xml">
+        <tree string="Web Push Subscriptions">
+          <field name="user_id"/>
+          <field name="active"/>
+          <field name="last_seen"/>
+          <field name="browser"/>
+          <field name="endpoint"/>
+        </tree>
+      </field>
+    </record>
+
+    <record id="view_web_push_subscription_form" model="ir.ui.view">
+      <field name="name">web.push.subscription.form</field>
+      <field name="model">web.push.subscription</field>
+      <field name="arch" type="xml">
+        <form string="Web Push Subscription">
+          <sheet>
+            <group>
+              <field name="user_id" readonly="1"/>
+              <field name="active"/>
+              <field name="last_seen" readonly="1"/>
+              <field name="browser" readonly="1"/>
+              <field name="user_agent" readonly="1"/>
+            </group>
+            <group string="Endpoint">
+              <field name="endpoint" readonly="1"/>
+              <field name="p256dh" readonly="1"/>
+              <field name="auth" readonly="1"/>
+            </group>
+
+            <div class="oe_title">
+              <h2 class="o_form_label">Cara aktifkan notifikasi di browser</h2>
+            </div>
+            <div>
+              <p class="text-muted">
+                Klik menu user (pojok kanan atas) → <b>Enable Notifications</b>. Browser akan minta izin, lalu subscription tersimpan di sini.
+              </p>
+            </div>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_web_push_subscription" model="ir.actions.act_window">
+      <field name="name">Subscriptions</field>
+      <field name="res_model">web.push.subscription</field>
+      <field name="view_mode">tree,form</field>
+      <field name="domain">[]</field>
+      <field name="context">{}</field>
+    </record>
+
+  </data>
+</odoo>
